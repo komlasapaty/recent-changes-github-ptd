@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wikipedia in motion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">TOOLFORGE / GITHUB PUSH-TO-DEPLOY</p>
+    <h1>Wikipedia in motion</h1>
+    <p class="intro">A small window into the edits shaping English Wikipedia.</p>
+    <div class="toolbar">
+      <a class="button" href="{{ url_for('index') }}">Refresh changes</a>
+      <span>{{ changes|length }} edits &middot; Last fetch attempt {{ fetched_at }}</span>
+    </div>
+  </header>
+  {% if error %}
+    <p class="notice" role="alert">{{ error }}</p>
+  {% else %}
+    <ol class="changes">
+    {% for change in changes %}
+      <li>
+        <time datetime="{{ change.timestamp }}">{{ change.timestamp }}</time>
+        <h2><a href="{{ change.url }}">{{ change.title }}</a></h2>
+        <p>Edited by {{ change.user }}</p>
+        {% if change.comment %}<p class="comment">{{ change.comment }}</p>{% endif %}
+      </li>
+    {% else %}
+      <li>No recent edits returned. Try refreshing shortly.</li>
+    {% endfor %}
+    </ol>
+  {% endif %}
+  <footer>
+    Data from <a href="https://en.wikipedia.org/wiki/Special:RecentChanges">English Wikipedia recent changes</a>.
+    Fetched on each refresh; no database.
+    <a href="https://github.com/komlasapaty/recent-changes-github-ptd">Source code</a>
+    <p>Deployment demo &middot; version 1</p>
+  </footer>
+</main>
+</body>
+</html>
