@@ -57,7 +57,23 @@ follow that specific deployment until it succeeds.
 Open https://recent-changes-github-ptd.toolforge.org/ and verify the edit list.
 The /healthz endpoint should return HTTP 200.
 
-GitHub Actions will be added after the initial deployment is confirmed.
+The maintainer confirmed the initial manual deployment succeeded and the live
+app displayed correctly.
+
+### GitHub Actions
+
+Store the tool's deployment token as the repository Actions secret
+TOOLS_DEPLOY_TOKEN. The workflow in .github/workflows/deploy-to-toolforge.yml
+requests a deployment on pushes to main, including merges. Pull requests and
+other branches do not trigger it. No checkout or SSH credentials are needed
+by the workflow: Toolforge fetches the configured public repository.
+
+A green workflow confirms request acceptance, not deployment completion.
+Check toolforge deploy show in the tool account and verify the live application.
+After publishing this change, expect the footer to read "version 2".
+Avoid overlapping requests while testing. The workflow does not wait for
+Toolforge completion or cancel a remote deployment when a run is cancelled.
+
 Never commit credentials.
 
 For a visible deployment test, change "version 1" in templates/index.html,
