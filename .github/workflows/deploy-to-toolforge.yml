@@ -25,12 +25,11 @@ jobs:
             exit 1
           fi
 
-          curl --fail --silent --show-error \
+          curl --fail-with-body --silent --show-error \
             --connect-timeout 15 \
             --max-time 60 \
             --request POST \
-            --output /dev/null \
-            "https://api.svc.toolforge.org/components/v1/tool/${TOOL_NAME}/deployment?token=${TOOLS_DEPLOY_TOKEN}"
+            "https://api.svc.toolforge.org/components/v1/tool/${TOOL_NAME}/deployment?token=${TOOLS_DEPLOY_TOKEN}" | python3 -c 'import os, sys; token = os.environ["TOOLS_DEPLOY_TOKEN"]; sys.stdout.write(sys.stdin.read().replace(token, "[REDACTED]"))'
 
           echo "Toolforge accepted the deployment request."
           echo "Check deployment completion with: toolforge deploy show"
